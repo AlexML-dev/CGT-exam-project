@@ -11,3 +11,6 @@ pip install -r requirements.txt
 ```
 
 The work is in `reproduction.ipynb`.
+
+### Experiment Results
+We  keep experimetn results in */results* as .npz files, So they don't ned recomputing.
