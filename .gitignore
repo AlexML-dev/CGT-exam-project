@@ -20,6 +20,7 @@ venv/
 
 # OS / editors
 .DS_Store
+
 Icon?
 .vscode/
 .idea/
