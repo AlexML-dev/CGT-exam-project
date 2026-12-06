@@ -5,7 +5,8 @@ Description
 The exam corresponds to the project work and requires the reproduction of a scientific of a paper on one of the topics discussed in the course.  You will make this exam project in a group of 3 students and provide before the exam a report on the reproduction and a set of presentation slides, which will be presented in group at the exam session.
 
 Important Note; You have to submit also the code you produced (in a zip file) to generate the results in your report.  We need to able to execute it easily to produce each result you discuss in the report.
-
+ 
+ 
 Practical Information
 
 Pay careful attention to the topics taught in the lectures, the content of the paper and how they are related.
