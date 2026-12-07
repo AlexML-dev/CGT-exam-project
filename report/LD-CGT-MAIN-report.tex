@@ -1,0 +1,98 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\let\Bbbk\relax % acmart's newtxmath already defines \Bbbk; without this, amssymb fails with "Command \Bbbk already defined"
+\usepackage{amsmath,amssymb,amsfonts,latexsym}
+\usepackage{enumerate}
+\usepackage{xspace}
+\usepackage{epsf,picinpar}
+\usepackage{varioref}
+\usepackage{colortbl,multirow,hhline}
+\usepackage{listings}
+\usepackage{amssymb}
+\usepackage{colortbl,multirow,hhline}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{caption}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{xcolor,colortbl}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{graphicx, subfigure}
+\usepackage{longtable}
+\usepackage{lscape}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{framed}
+\usepackage{morefloats}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage{pdfpages}
+\usepackage{fancybox}
+\usepackage{amsmath}
+\usepackage{flushend}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\renewcommand{\ttdefault}{cmr}
+
+%\newcommand{\limit}[1]{\textcolor{red}{\noindent \ding{46}~Page limit:~#1}\\}
+\newcommand{\todo}[1]{\textcolor{blue}{\ding{46}~#1}} 
+\newcommand{\ie}{\emph{i.e.,}\xspace}
+\newcommand{\eg}{\emph{e.g.,}\xspace}
+\newcommand{\etc}{etc.\xspace}
+\newcommand{\etal}{\emph{et~al.}\xspace} 
+
+\copyrightyear{2027}
+\acmYear{2027}
+\setcopyright{none}
+%\acmConference[LD/CGT 2024/2025]{Course LD/CGT 2024/2025 - Université Libre de Bruxelles  and Vrije Universiteit Brussel}{January, 2025}{Brussels, Belgium}
+\acmBooktitle{Course LD/CGT 2026/2027 - Université Libre de Bruxelles  and Vrije Universiteit Brussel, January 2027, Brussels (Belgium)}
+    
+\begin{document}
+
+\title{
+	Learning to Cooperate in Multi-Agent Social Dilemmas
+}
+
+\author{Zura Kevanishvili}
+\affiliation{%
+ \institution{0649239 \\ VUB} \country{} % newer acmart requires a country; empty keeps the template's look
+} \email{Zuka.Kevanishvili@vub.be}
+
+\author{Giorgi Kintsurashvili}
+\affiliation{%
+ \institution{0649288 \\ VUB} \country{}
+} \email{Giorgi.Kintsurashvili@vub.be}
+
+\author{Alexandru Melnic}
+\affiliation{%
+ \institution{0 \\ VUB} \country{}
+} \email{Alexandru.Melnic@vub.be}
+
+
+\begin{abstract}
+Provide in your own words a short summary of 
+\noindent \textit{Context}. 
+\noindent \textit{Goal}. 
+\noindent \textit{Method}. 
+\noindent \textit{Results}. 
+\noindent \textit{Conclusions} of the work you did.
+\textcolor{red}{Char limit: 1500}
+\end{abstract}
+
+\maketitle
+
+\input{intro}
+\input{related}
+\input{definition}
+\input{methods} 
+\input{results}
+\input{discussion}
+\input{conclusion} 
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

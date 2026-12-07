@@ -1,0 +1,30 @@
+\section{Methods}\label{sec:methods}
+
+\subsection{The Multi-Agent Social Dilemma}
+\begin{equation}
+  P_i(\mathbf{a}) = \frac{\frac{1}{N}\sum_{j=1}^{N} a_j - k\,a_i}{M(1-k)}, \qquad k \in \left(\tfrac{1}{N}, 1\right)
+  \label{eq:masd}
+\end{equation}
+\todo{Actions, NE, Pareto optimum, state = previous joint action.}
+
+\subsection{Learning algorithms}
+\todo{Q-learning~\cite{watkins1992q}, CoLF, CK, CK-CoLF (our design), all in self-play.}
+
+% Example pseudo-code (algpseudocode syntax):
+% \begin{algorithm}[t]
+%   \caption{CK-CoLF (our combination)}\label{alg:ckcolf}
+%   \begin{algorithmic}[1]
+%     \State initialise $Q(s,a) \gets r_{\max}/(1-\gamma)$
+%     \For{$t = 0, 1, \dots$}
+%       \State ...
+%     \EndFor
+%   \end{algorithmic}
+% \end{algorithm}
+
+\subsection{Experimental protocol}
+\todo{Parameters, 100 trials, seeds, metrics.}
+
+\subsection{Use of LLMs and coding assistants}
+\todo{Honest report: which tools, for which tasks (code, debugging, writing), how outputs were checked, and an assessment.}
+
+\pagelimit{1}

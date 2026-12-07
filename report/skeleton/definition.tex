@@ -1,0 +1,33 @@
+\section{Practical aspects of the reproduction}\label{sec:practical}
+% No code was available: explain the implementation, the missing information, and the choices made.
+
+\subsection{Implementation}
+\todo{Code structure (game / learners / runner / notebook), vectorisation across trials, seeds, how to regenerate every figure.}
+
+\subsection{Underspecified details and our choices}
+\todo{One row per choice. Add a sensitivity test where it was cheap.}
+
+\begin{table}[t]
+  \caption{Details that the paper leaves open, and our choices.}
+  \label{tab:choices}
+  \small
+  \begin{tabular}{p{0.30\linewidth} p{0.58\linewidth}}
+    \toprule
+    Detail & Our choice (and justification) \\
+    \midrule
+    Episode / $\varepsilon$ schedule & \todo{...} \\
+    $k$ in Figs.~2 and 5            & \todo{...} \\
+    $r_{\max}$ for Q initialisation  & \todo{...} \\
+    Tie-breaking in $\arg\max$       & \todo{...} \\
+    CK keep step and exploration     & \todo{...} \\
+    CK-CoLF combination              & \todo{...} \\
+    Convergence criterion (Fig.~5)   & \todo{...} \\
+    Smoothing of payoff curves       & \todo{...} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Validation tests}
+\todo{MASD sanity values (1 / 0 / 0.5), Q-learning best response against a fixed opponent, ...}
+
+\pagelimit{2}

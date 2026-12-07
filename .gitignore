@@ -30,3 +30,5 @@ CLAUDE.md
 
 #Private
 past_homeworks/
+# LaTeX build output (VS Code / latexmk)
+report/**/build/

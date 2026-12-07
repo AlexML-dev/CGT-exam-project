@@ -1,0 +1,89 @@
+% Rename this file to LD-CGT-<TeamName>-<Number>-report.tex
+% Compiler: pdfLaTeX   |   Bibliography: BibTeX (IEEEtran style, as in the course template)
+\documentclass[sigconf,nonacm]{acmart}
+
+% ---------------------------------------------------------------------------
+% Packages
+% acmart already loads: amsmath, amsthm, graphicx, xcolor, hyperref, natbib,
+% caption, booktabs, and newtxmath (which provides the AMS symbols).
+% Do NOT load amssymb/amsfonts (they clash with newtxmath: "\Bbbk already defined"),
+% hyperref (already loaded), or subfigure (obsolete; use subcaption).
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{xspace}               % \ie, \eg macros
+\usepackage{subcaption}           % sub-figures: \begin{subfigure}{0.48\linewidth}
+\usepackage{multirow}             % tables
+\usepackage{array}                % column types
+\usepackage{enumitem}             % compact lists: [noitemsep]
+\usepackage{algorithm}            % algorithm float
+\usepackage[noend]{algpseudocode} % \State, \If, \For ... (for Alg. 1-3 and CK-CoLF)
+\usepackage{pifont}               % \ding used by \todo
+\usepackage[normalem]{ulem}       % \sout for strike-through in drafts
+\usepackage{balance}              % balance the last page columns: \balance
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+\newif\ifdraft \drafttrue          % set \draftfalse before submitting: hides all \todo / \pagelimit
+\newcommand{\todo}[1]{\ifdraft\textcolor{blue}{\ding{46}~#1}\fi}
+\newcommand{\pagelimit}[1]{\ifdraft\par\textcolor{red}{Page limit: #1}\par\fi}
+\newcommand{\ie}{\emph{i.e.,}\xspace}
+\newcommand{\eg}{\emph{e.g.,}\xspace}
+\newcommand{\etc}{etc.\xspace}
+\newcommand{\etal}{\emph{et~al.}\xspace}
+
+% Notation used throughout the report
+\newcommand{\aNS}{\alpha_{\mathrm{NS}}}
+\newcommand{\aS}{\alpha_{\mathrm{S}}}
+\newcommand{\Qlearn}{Q-learning\xspace}
+\newcommand{\colf}{CoLF\xspace}
+\newcommand{\ck}{CK\xspace}
+\newcommand{\ckcolf}{CK-CoLF\xspace}
+
+% ---------------------------------------------------------------------------
+% Front matter (no ACM copyright block)
+% ---------------------------------------------------------------------------
+\copyrightyear{2027}
+\acmYear{2027}
+\setcopyright{none}
+\acmBooktitle{Course LD/CGT 2026/2027 - Universit\'e Libre de Bruxelles and Vrije Universiteit Brussel, January 2027, Brussels (Belgium)}
+
+\begin{document}
+
+\title{Learning to Cooperate in Multi-Agent Social Dilemmas: A Reproduction}
+
+\author{Zura Kevanishvili}
+\affiliation{\institution{0649239 \\ VUB} \country{}}
+\email{Zuka.Kevanishvili@vub.be}
+
+\author{Giorgi Kintsurashvili}
+\affiliation{\institution{0649288 \\ VUB} \country{}}
+\email{Giorgi.Kintsurashvili@vub.be}
+
+\author{Alexandru Melnic}
+\affiliation{\institution{Student Number \\ VUB} \country{}}
+\email{Alexandru.Melnic@vub.be}
+
+\begin{abstract}
+% Max 1500 characters. Context. Goal. Method. Results. Conclusions.
+\todo{Context. Goal. Method. Results. Conclusions.}
+\end{abstract}
+
+\maketitle
+
+\input{intro}
+\input{related}
+\input{definition}   % = "Practical aspects of the reproduction" (file name kept from the template)
+\input{methods}
+\input{results}
+\input{discussion}
+\input{conclusion}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% \appendix
+% \input{appendix}   % allowed, but the 10-page limit includes references
+
+\end{document}
