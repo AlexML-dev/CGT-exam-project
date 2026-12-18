@@ -13,7 +13,7 @@ pip install -r requirements.txt
 The work is in `reproduction.ipynb`.
 
 ### Experiment Results
-We  keep experimetn results in */results* as .npz files, So they don't ned recomputing.
+We keep experiment results in `results/` as .npz files, so they don't need recomputing.
 
 ### Report
 The LaTeX report lives in `report/` (ACM `acmart` course template). Build it with `cd report && latexmk -pdf -outdir=build LD-CGT-MAIN-report.tex`, or save in VS Code with the LaTeX Workshop extension. The PDF ends up in `report/build/`. 
