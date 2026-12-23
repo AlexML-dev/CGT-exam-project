@@ -1,20 +1,22 @@
 \section{Introduction}
-This document represents a template for the Paper reproduction report for the courses \textit{Learning dynamics} (ULB) and \textit{Computational Game Theory} (VUB).
+As mentioned in the abstract, the paper by Muñoz de Cote et al. aims to investigate whether the implementation of CoLF and CK can contribute to the emergence of cooperative strategies despite the intrinsically selfish nature of the game, whose payoff matrix incentivizes defection in a single iteration.
 
-The information concerning the report is available either on Canvas for the VUB students or UV for the ULB students
+Furthermore, an additional difficulty is encountered when learning such strategies in the form of a non-stationary environment. The agents are simultaneously learning and adjusting their behaviour, so an action that in prior iterations would have been deemed advantageous might no longer be so in the current or future ones due to the evolution of the remaining agents' strategies.
 
-The total length of this document must not exceed 10 pages, including references.  Appendices can be added if students consider this useful.
+This motivates the proposition of the two algorithms by the authors, which modify conventional Q-learning such that they address different sources of non-stationarity.
 
-In this section you describe what the paper you are aiming to reproduce is about, what their main contributions are and why they claim the results are important. The information should be sufficient so that one does not read the original paper in order to understand these three points. Add the reference of the original paper in the bibliography and cite it in the text where necessary.  
+CoLF (Change or Learn Fast) is an algorithm that introduces a variable learning rate to conventional Q-learning, such that a lower learning rate is adopted when the received payoff deviates considerably from its expected value and a higher learning rate otherwise. 
 
+CK (Change and Keep) is an algorithm that, upon selecting an action different from its previous one, postpones the Q-value update and repeats the newly selected action for an additional iteration to account for the subsequent reaction of the other agents.
 
-Add all bibliographical references in the bib file and cite the papers in the latex file.  You can obtain the bibtex entries from google scholar but check if they are complete;You need to provide
-\begin{itemize}
-    \item for journal papers :  author names, year of publication, title, journal name, volume, and pages. use "@article"
-    \item for conference publications:  author names, year , title, conference proceedings title, pages, location. use "@inproceedings".
-\end{itemize}
-See the examples on the bib file. 
+The authors also investigated the effectiveness of the two algorithms when implemented in conjunction with one another (CK-CoLF).
 
-\textbf{Do not put arxiv papers in the bibliography as they correspond either  to work that has not been peer reviewed or there is an official version published in a journal of conference.  In case of the latter, add the reference to the published article. If you want to refer to an arxiv paper for some reason,  or to some website, use footnotes.}
+The experiment takes place in a Multi-Agent Social Dilemma (MASD), which is a generalisation of the Prisoner's Dilemma from 2 to \(N\) participants, with the number of available actions increasing from 2 to \(M+1\). The agents possess no prior knowledge of the payoff matrix and have no capacity to explicitly communicate with one another. Each experiment is conducted in self-play, meaning that all participating agents employ the same learning algorithm.
 
-\textcolor{red}{Page limit: 1}
+The authors conducted four sets of experiments in which they varied the discount factor, the selfishness constant of the game, the learning rate, and lastly the number of participating agents and their available actions. It was observed that higher discount factors and lower learning rates favoured the emergence of cooperation, though at the expense of learning speed. Cooperation also became increasingly difficult to establish as the selfishness constant increased.
+
+CoLF was observed to outperform conventional Q-learning with either of the two fixed learning rates (approximately 0.97 against 0.90 and 0.78), whilst CK outperformed conventional Q-learning across all tested learning rates. In an instance of the game with five participating agents and three available actions each, the authors obtained average payoffs of approximately 0.54, 0.74, 0.97 and 0.99 for conventional Q-learning, CoLF, CK and CK-CoLF respectively. The combined implementation of the two algorithms was also generally observed to yield the shortest learning times.
+
+The authors conclude that the proposed modifications considerably improve the cooperative capabilities of conventional Q-learning in self-play, both in terms of performance and learning speed. They do, however, acknowledge that the adopted exploration strategy results in considerable learning times as the number of agents and available actions increases. The authors also express interest in investigating the convergence properties of the proposed algorithms, their effectiveness outside of self-play and the extent to which the obtained results can be replicated in other symmetric and asymmetric social dilemmas.
+
+Our study seeks to verify the aforementioned claims and extends the inquiry into the effectiveness of the proposed algorithms to environments subject to noise.
