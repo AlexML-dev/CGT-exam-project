@@ -8,7 +8,42 @@ If no code is available, provide insight into how you organized the implementati
 Report on any difficulties in terms of clarity in the paper or where you had to make choices because some information was missing in the original work (don't forget to check if any supplementary information is available with the paper).
 
 If you made any additional data analysis or tests make sure to report them. 
-
 \textcolor{red}{Page limit: 2}
 
+==================================
 
+Below we describe how the implementation of the reproduction was organised, the choices we made where information was missing, and how we verified it. To begin with, the entire
+implementation was done from scratch. The original paper provides no source code. However, it gives the pseudo-code of the algorithms (Q-learning, CoLF, CK).
+
+For the reproduction, we identified the following steps. The first step was to work on the MASD payoff matrix. The second step was implementing the learning algorithms themselves.
+For this, we could use the pseudo-code of the three main algorithms used in the experiments throughout the paper. In addition, there is one more algorithm, CK-CoLF, for which the
+paper gives no pseudo-code, so we built it by combining the two principles. The third and main step was using the implementations above to perform the same experiments as the
+paper, with the parameters it states and our own choices where they were missing. In the final part, we describe our extension.
+
+The payoff matrix was created based on the formal definition of the MASD game (Section 4 of the original paper). For creating the matrix, three parameters are given: N (number of
+agents), M (resource units per agent) and k (selfishness constant). The matrix stores payoffs for each agent (N) and for every joint action (Table~\ref{tab:payoff-matrix}). Since
+the payoffs do not change, it was computed once, and during training, after each round, we just looked up the payoffs.
+Moreover, we noticed that the same joint actions can be used to describe states for the learning algorithms. In the paper, the state is the joint action of the previous round, so
+the number of rows of the matrix also shows the number of states.
+To verify that our implementation was correct, we used the values stated in the same section of the paper. It defines three values: full cooperation gives 1, full defection gives
+0 and a random policy gives 0.5 on average. Our matrix showed the same values when we applied these three checks.
+
+\begin{table}[t]
+  \caption{Structure of MASD payoff matrix for $N=M=3$, $k=2/3$: one row per joint action (64 in total) with the payoff of each agent.}
+  \label{tab:payoff-matrix}
+  \centering
+  \begin{tabular}{ccccc}
+    \toprule
+    Index & Joint action $\mathbf{a}$ & $P_1(\mathbf{a})$ & $P_2(\mathbf{a})$ & $P_3(\mathbf{a})$ \\
+    \midrule
+    0  & (0, 0, 0) & 0    & 0    & 0 \\
+    1  & (0, 0, 1) & 0.33 & 0.33 & $-0.33$ \\
+    \multicolumn{5}{c}{$\vdots$} \\
+    15 & (0, 3, 3) & 2    & 0    & 0 \\
+    \multicolumn{5}{c}{$\vdots$} \\
+    48 & (3, 0, 0) & $-1$ & 1    & 1 \\
+    \multicolumn{5}{c}{$\vdots$} \\
+    63 & (3, 3, 3) & 1    & 1    & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
