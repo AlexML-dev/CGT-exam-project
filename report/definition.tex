@@ -1,16 +1,4 @@
 \section{Practical aspects of the reproduction}
-Report what was needed to be done to reproduce the paper.  
-
-If code existed, explain how (or not) it was useful.  What you needed to do to make it work or how you adapted it in any way.
-
-If no code is available, provide insight into how you organized the implementation to get to the results.  You can provide your implementations as an additional zip file.  
-
-Report on any difficulties in terms of clarity in the paper or where you had to make choices because some information was missing in the original work (don't forget to check if any supplementary information is available with the paper).
-
-If you made any additional data analysis or tests make sure to report them. 
-\textcolor{red}{Page limit: 2}
-
-==================================
 
 Below we describe how the implementation of the reproduction was organised, the choices we made where information was missing, and how we verified it. To begin with, the entire
 implementation was done from scratch. The original paper provides no source code. However, it gives the pseudo-code of the algorithms (Q-learning, CoLF, CK).
@@ -48,14 +36,39 @@ To verify that our implementation was correct, we used the values stated in the 
   \end{tabular}
 \end{table}
 
-\todo{Learners:  mention pseudo code that was used, what parameter was missing, how we verified}
+The implementation of the learners began with conventional Q-learning, for which the pseudo-code of Algorithm 1 was available from original paper. In addition, our own solution to the second homework
+assignment of the course, in which independent learners had already been implemented, served as a starting point. From it, the overall structure of the code was reused: one class
+per learner with methods for action selection and updates, and functions simulating the repeated game and running the experiments. Since the independent learners of the homework
+were stateless, the learner had to be extended with a state. To keep running times manageable, all 100 trials were executed in parallel. However, in the paper, two details weren't specified. First, for the optimistic initialisation of payoff matrix paper uses variable $r_{max}$, but never states it's value, We assumed that it's the highest value from the MASD payoff matrix, and in the case when $N=M=3$, $k=2/3$,  it's value is $2$. The second gap was that the paper did not specify how an agent picks the action when the highest Q-values are tied. In our implementation, in such a case, the selection is
+random among these actions.
 
-\todo{Q learning implementation: }
-\todo{CK implementation}
-\todo{CoLf implementation}
-\todo{CK-CoLf implementation}
+To implement the other learning algorithms (CK and CoLF), the pseudo-code from the paper was also used. In practice, conventional Q-learning was designed as the base class, so
+the remaining learners are extensions of it, with modifications only in the necessary functionalities. This part did not cause an issue, and the given algorithm pseudo codes were
+sufficient. The exception was CK-CoLF, for which no pseudo-code is given. It was therefore designed by comnining CK and CoLF classes.
 
-\todo{EXPERIMENTS part:  Mention what parameters was missing, what caused problems for implementation. See discussions in notebook itself, it says some details}
+ Moving on to the experiments, the main problem for the reproduction was the parameters that the paper does not state. The first was the parameter $k$ of the MASD in Figures 2 and
+5, so its value of $2/3$ from Figure 4 was reused. Moreover, the parameter $\alpha$ (learning rate) was not stated in Figures 2 and 3, so the values of footnote 3 were also used (0.1 for Q-learning and CK, 0.1/0.4 for CoLF and CK-CoLF).
+
+\todo{extend further points below  (before extensions)}
+% Point 2: how the curves are computed
+  Since the paper does not define a training episode, one episode was taken to be one round of the game. The paper also does not state the window of the moving average used in its
+  plots; each point of our curves is therefore the payoff averaged over a block of 1000 rounds, over all agents and over the 100 trials (see the curves in Section 5).
+
+  % Point 3: the epsilon schedule
+  A further difficulty was the exploration schedule $\epsilon_t = \max(0.2 - 0.00006\,t, 0)$. If $t$ counts rounds, $\epsilon$ reaches 0 after about 3300 rounds, which is a small
+  fraction of the 200000 to 500000 rounds of each experiment. The paper does not say what $t$ counts, so the formula was used as written, with $t$ being the round number; other
+  interpretations were not tested.
+
+  % Point 4: learning time in Figure 5(c, d)
+  For Figure 5(c, d), the paper reports the number of rounds needed to learn a constant joint policy, but does not define when a policy is constant. The learning time was therefore
+  measured as the last round in which the greedy policy of any agent changed. The joint action itself was not used, because some trials end in a cycle, such as $(0,1,1) \rightarrow
+  (1,0,0) \rightarrow (0,1,1)$, in which the policies stay constant while the joint action keeps changing. A run was stopped once no trial had changed its policy for 50000 rounds
+  ($M=1$) or 100000 rounds ($M=2$), with a maximum of 300000 and 1500000 rounds respectively; all runs stopped before reaching this maximum.
+
+  % Point 5: reproducibility
+  Finally, every experiment uses a fixed random seed, and its raw results are saved to file, so that every figure can be regenerated either from the saved results or by running the
+  experiment again.
+
+
+
 \todo{extensions}
-
-

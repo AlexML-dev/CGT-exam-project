@@ -1,8 +1,83 @@
 \section{Methods}
-Provide here a brief explanation of the methods used to produce the results.
-You can use different subsections for each of the different methods.  Provide citations where necessary.  
+\paragraph{Multi-Agent Social Dilemma}
 
-Report on how you used \textit{LLM}, \textit{chatbots} or \textit{co-pilots} to produce the results and write this paper. Give also an honest assessment in case they were used. 
+Each of the \(N\) participating agents possesses \(M+1\) available actions, \(a_i \in \{0,\dots,M\}\), which determine their respective contributions towards a group total. The individual payoff of agent \(i\) is represented by the following formula.
 
-\textcolor{red}{Page limit: 1}
- 
+\[
+P_i(\mathbf{a})=\frac{\frac{1}{N}\sum_{j=1}^{N}a_j-ka_i}{M(1-k)}, \qquad k\in\left(\frac{1}{N},1\right)
+\]
+
+The agents all earn 1 when all of them contribute \(M\) and 0 when nobody contributes. Each additional unit an agent contributes reduces its individual payoff irrespective of the actions selected by the remaining agents. Hence, contributing nothing is a dominant action and \(\mathbf{a}=\mathbf{0}\) is the only Nash equilibrium in a single iteration of the game. Full contribution is Pareto efficient. The selfishness constant \(k\) determines the extent to which individual defection is incentivized. The average payoff of all participating agents, \(\frac{1}{NM}\sum_{j=1}^{N}a_j\), reflects the degree of cooperation amongst them and is therefore used as a metric for evaluating the emergence of cooperative behaviour throughout the noise-free experiments.
+
+\paragraph{Learning Algorithms} 
+
+Q-learning
+
+The conventional Q-learning algorithm is employed with the joint action of all participating agents in the preceding iteration representing the current state.
+
+\[
+Q(\mathbf{a}^{t-1},a_i^t)\leftarrow(1-\alpha)Q(\mathbf{a}^{t-1},a_i^t)+\alpha\left(r_i^t+\gamma\max_a Q(\mathbf{a}^t,a)\right)
+\]
+
+Here, \(\alpha\) denotes the learning rate and \(\gamma\) the discount factor.
+
+Change and Keep (CK)
+
+CK introduces a modification to the circumstances under which the aforementioned update takes place. In this instance, when an agent selects an action different from that of the preceding iteration, \(a_i^t \neq a_i^{t-1}\), the immediate payoff \(r_i^t\) is disregarded and the preceding state \(\mathbf{a}^{t-1}\) is temporarily stored. The agent then repeats the newly selected action in the subsequent iteration, such that \(a_i^{t+1}=a_i^t\). The corresponding Q-value is then updated according to the following formula.
+
+\[
+Q(\mathbf{a}^{t-1},a_i^t)\leftarrow(1-\alpha)Q(\mathbf{a}^{t-1},a_i^t)+\alpha\left(r_i^{t+1}+\gamma\max_a Q(\mathbf{a}^{t+1},a)\right)
+\]
+
+If the agent selects the same action as in the preceding iteration without being required to do so, conventional Q-learning applies.
+
+Change or Learn Fast (CoLF)
+
+CoLF modifies the aforementioned Q-learning algorithm in the following manner. For each entry of the Q-table, two additional variables, \(P\) and \(S\), are introduced. The former represents the average of the received payoffs and the latter the average of their absolute deviations from \(P\). The learning rate is determined as follows.
+
+\[
+\alpha =
+\begin{cases}
+0.1 & \text{if } |r_i^t-P|>S\\
+0.4 & \text{otherwise}
+\end{cases}
+\]
+
+Both variables are initially set to zero and are updated with the use of the following formulas.
+
+\[
+S\leftarrow(1-\lambda)S+\lambda|r_i^t-P|
+\]
+
+\[
+P\leftarrow(1-\lambda)P+\lambda r_i^t
+\]
+
+\(\lambda=0.1\) represents the weight of the most recent observation.
+
+CK-CoLF
+
+CK-CoLF is a combination of the two proposed modifications. From CK, the delayed Q-value update is adopted, whereby an agent repeats its newly selected action for an additional iteration upon changing its behaviour, whilst the learning rate \(\alpha\) of the hybrid algorithm is determined by CoLF. The variables \(P\) and \(S\) are only updated when the corresponding Q-value is updated by the CK component.
+
+\paragraph{Experimental Setup}
+
+The experiments are initially configured with \(N=3\) participating agents, each possessing \(M=3\) units, a selfishness constant of \(k=2/3\) and a discount factor of \(\gamma=0.95\).
+
+All entries of the respective Q-tables are initially set to \(\frac{r_{\max}}{1-\gamma}\), where \(r_{\max}\) represents the maximum attainable individual payoff. This configuration encourages exploration as previously unselected actions retain their optimistically high Q-values.
+
+Furthermore, an additional mechanism for exploration is introduced through the \(\varepsilon\)-greedy policy, whereby an agent selects an action at random with probability \(\varepsilon_t\).
+
+\[
+\varepsilon_t=\max(0.2-0.00006t,0)
+\]
+
+The learning rate is subject to decay based on the number of updates \(n\) performed on the respective Q-table entry.
+
+\[
+\alpha_n=\frac{\alpha}{1+0.0001n}
+\]
+
+For each experimental configuration, 100 trials of self-play were conducted. The payoffs were averaged across all agents over intervals of 1,000 iterations.
+
+\paragraph{Use of LLM}
+[To be completed.]
