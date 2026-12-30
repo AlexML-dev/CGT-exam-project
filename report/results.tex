@@ -9,3 +9,68 @@ Provide:
 Provide suitable plots and tables to illustrate your results.
 
 \textcolor{red}{Page limit: Open - go deep as you think is necessary}
+
+In this section we present the results of our reproduction and compare them with the results of the original paper. As in the paper, our reproduction averages results over 100 trials for every configuration
+and final payoffs are the averages over last 1000 rounds. 
+Since the paper does not give exact numbers, the values of the original study were read from
+its figures, so they are only approximate. Eventually, at the end of the section, we present the results of our extension with noise.
+
+\subsection{Discount factor}
+
+As the first experiment configuration, the original paper showed a comparison of the performance and learning speed of the Q-learning, CoLF, CK and CK-CoLF learners with different discount factors $\gamma$. For every learning algorithm, the given MASD game was the same ($N = 3$, $M = 3$), with 4 different discount factors (0.8, 0.9, 0.95, 0.99).
+Figure~\ref{fig:gamma} shows the graphs from the original paper and the results of the same configuration in our reproduction.
+In both cases, As $\gamma$ increased from 0.80 to 0.99, the final payoff of conventional Q-learning increased from 0.46 to 0.98. The corresponding increase in the original experiment was from 0.41 to 1.00. At $\gamma = 0.99$, the average payoff first exceeded 0.6 after 283,000 iterations, compared with approximately 275,000 in the original experiment. CoLF exceeded the same threshold after 108,000 iterations, compared with approximately 150,000.
+
+In our reproduction, CK reached full cooperation already at $\gamma = 0.9$ and
+$0.95$. But at $\gamma = 0.99$, its payoff stayed around 0.42 during the
+whole experiment, so CK never started to cooperate. The same happens in Figure
+2(c) of the original paper. However, in the text the authors say that with
+higher discount factors all the algorithms reach a cooperative solution, which
+does not match their own figure.
+
+\subsection{Selfishness constant k}
+
+In the next configuration, the discount factor $\gamma$ was fixed to 0.95, but the performance was observed over different values of the selfishness constant $k$. For each learner there
+were 4 configurations of the selfishness constant (0.33, 0.50, 0.66, 0.90). At $k = 0.33$ and $k = 0.50$, all four learners converged to the highest payoff of 1. The case $k = 0.33$ is
+outside of the social dilemma, which is defined in Section 4, since $k$ must be higher than $1/N = 1/3$. When $k$ is this low, each agent benefits individually from contributing,
+therefore the convergence to 1 happened faster: all four learners exceeded an average payoff of 0.6 within 5,000 rounds. At $k = 0.50$, the same took between 12,000 (CoLF) and 48,000 (CK) rounds.
+
+Figure~\ref{fig:k} also highlights that with increasing $k$, the learners needed more rounds to start cooperating. For $k = 0.66$, only the CK algorithm out of 4 reached full
+cooperation. It took approximately 131,000 rounds, which is about 2 times more than at $k = 0.50$ (64,000 rounds) and 10 times more than at $k = 0.33$ (12,000 rounds). The other
+learners did not become fully cooperative. The number of rounds required for Q-learning to exceed an average payoff of 0.6 increased from 27,000 to 60,000 when $k$ changed from
+0.50 to 0.66. For CoLF, it took approximately 25,000 rounds at $k = 0.66$, which is 2 times more than at $k = 0.50$ (12,000 rounds). CK-CoLF came closest to full cooperation, with a final payoff of 0.98.
+
+For the highest selfishness constant 0.90, the picture became completely different. None of the algorithms reached the average payoff of 0.6, which shows that every learner moved
+towards defection. Moreover, Q-learning and CoLF ended at zero and CK-CoLF at 0.005. CK ended at 0.19 and its payoff was still decreasing.
+
+The results shown in Figure~\ref{fig:k} align with the results of the original paper. As the authors say, none of the four algorithms is able to cooperate at $k = 0.9$, and the
+problem becomes easier as $k$ decreases. In addition, in the original figure the payoff of CK at $k = 0.90$ also ends near 0.18 and is still decreasing.
+
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig2a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig2b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig2c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig2d.pdf}\\[2mm]
+  \includegraphics[width=0.24\textwidth]{figures/fig2a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig2b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig2c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig2d.pdf}
+  \caption{Average payoff for different discount factors $\gamma$ ($N=M=3$). Top row: Figure 2 of the original paper~\cite{munoz2006learning}. Bottom row: our reproduction. From left to right: Q-learning, CoLF, CK and CK-CoLF.}
+  \label{fig:gamma}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig3a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig3b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig3c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig3d.pdf}\\[2mm]
+  \includegraphics[width=0.24\textwidth]{figures/fig3a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig3b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig3c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig3d.pdf}
+  \caption{Average payoff for different values of the selfishness constant $k$ ($N=M=3$, $\gamma=0.95$). Top row: Figure 3 of the original paper~\cite{munoz2006learning}. Bottom row: our reproduction. From left to right: Q-learning, CoLF, CK and CK-CoLF.}
+  \label{fig:k}
+\end{figure*}
