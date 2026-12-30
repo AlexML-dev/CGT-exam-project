@@ -46,28 +46,36 @@ To implement the other learning algorithms (CK and CoLF), the pseudo-code from t
 the remaining learners are extensions of it, with modifications only in the necessary functionalities. This part did not cause an issue, and the given algorithm pseudo codes were
 sufficient. The exception was CK-CoLF, for which no pseudo-code is given. It was therefore designed by comnining CK and CoLF classes.
 
- Moving on to the experiments, the main problem for the reproduction was the parameters that the paper does not state. The first was the parameter $k$ of the MASD in Figures 2 and
+Moving on to the experiments, the main problem for the reproduction was the parameters that the paper does not state. The first was the parameter $k$ of the MASD in Figures 2 and
 5, so its value of $2/3$ from Figure 4 was reused. Moreover, the parameter $\alpha$ (learning rate) was not stated in Figures 2 and 3, so the values of footnote 3 were also used (0.1 for Q-learning and CK, 0.1/0.4 for CoLF and CK-CoLF).
 
 \todo{extend further points below  (before extensions)}
 % Point 2: how the curves are computed
-  Since the paper does not define a training episode, one episode was taken to be one round of the game. The paper also does not state the window of the moving average used in its
-  plots; each point of our curves is therefore the payoff averaged over a block of 1000 rounds, over all agents and over the 100 trials (see the curves in Section 5).
-
-  % Point 3: the epsilon schedule
-  A further difficulty was the exploration schedule $\epsilon_t = \max(0.2 - 0.00006\,t, 0)$. If $t$ counts rounds, $\epsilon$ reaches 0 after about 3300 rounds, which is a small
-  fraction of the 200000 to 500000 rounds of each experiment. The paper does not say what $t$ counts, so the formula was used as written, with $t$ being the round number; other
-  interpretations were not tested.
+Another gap was related to the plots of the paper. The x-axis of every figure shows ``Training Episodes'', but the paper does not explain what one episode is. In our implementation, one
+episode is one round of the game, in which every agent picks an action once. Moreover, the paper says that the curves show a moving average of the payoffs, but the size of this window
+is not stated. We decided to average the payoffs over blocks of 1000 rounds, so each point of our curves represents one block. In addition, the payoff in each point is averaged over
+all agents and over the 100 trials. The resulting curves are shown in Section 5.
 
   % Point 4: learning time in Figure 5(c, d)
-  For Figure 5(c, d), the paper reports the number of rounds needed to learn a constant joint policy, but does not define when a policy is constant. The learning time was therefore
-  measured as the last round in which the greedy policy of any agent changed. The joint action itself was not used, because some trials end in a cycle, such as $(0,1,1) \rightarrow
-  (1,0,0) \rightarrow (0,1,1)$, in which the policies stay constant while the joint action keeps changing. A run was stopped once no trial had changed its policy for 50000 rounds
-  ($M=1$) or 100000 rounds ($M=2$), with a maximum of 300000 and 1500000 rounds respectively; all runs stopped before reaching this maximum.
+The last gap we encountered was in Figure 5(c, d). The plots from the original
+paper show how many rounds the agents need to learn a constant joint policy,
+but it is not clear what is meant by ``constant''. In the first try, we
+assumed it is ``constant'' when the joint actions stop changing. It was done
+by observing the joint actions, and when in the final 100 steps the agents
+were selecting the same joint action, it meant that the joint policy was
+constant.
+However, in some trials the agents never had such a fixed joint action, but
+they were ending up in loops: $(0,1,1) \rightarrow (1,0,0) \rightarrow
+(0,1,1)$. Then we decided to take the last round in which any agent changed
+its best action.
+The paper also does not say how long these runs were, so we stopped a run when
+no policy changed for 50000 rounds ($M=1$) or 100000 rounds ($M=2$), with a
+maximum of 300000 and 1500000 rounds. In practice, every run stopped before
+this maximum.
 
   % Point 5: reproducibility
-  Finally, every experiment uses a fixed random seed, and its raw results are saved to file, so that every figure can be regenerated either from the saved results or by running the
-  experiment again.
+Finally, we made sure that every result can be regenerated. Every experiment uses a fixed random seed, so running it again gives the same results. Moreover, the raw results of
+each experiment are saved to a file. In this way, every figure can be plotted again from the saved results, without running the experiment again.
 
 
 
