@@ -1,14 +1,4 @@
 \section{Results}
-Provide:
-\begin{itemize}
-\item the results you obtained with your code
-\item explain what we should see in the figures
-\item explain how your results compare to the results of the original paper
-\item any new observation you wish to share based on your results
-\end{itemize}
-Provide suitable plots and tables to illustrate your results.
-
-\textcolor{red}{Page limit: Open - go deep as you think is necessary}
 
 In this section we present the results of our reproduction and compare them with the results of the original paper. As in the paper, our reproduction averages results over 100 trials for every configuration
 and final payoffs are the averages over last 1000 rounds. 
@@ -46,6 +36,27 @@ towards defection. Moreover, Q-learning and CoLF ended at zero and CK-CoLF at 0.
 The results shown in Figure~\ref{fig:k} align with the results of the original paper. As the authors say, none of the four algorithms is able to cooperate at $k = 0.9$, and the
 problem becomes easier as $k$ decreases. In addition, in the original figure the payoff of CK at $k = 0.90$ also ends near 0.18 and is still decreasing.
 
+\subsection{Learning rate}
+
+In the next configuration, the proposed algorithms were tested under different learning rates, as discussed in Section 3.
+In configurations (a) and (b), Q-learning and CK, respectively, were evaluated over 200,000 rounds at four initial learning rates (0.1, 0.2, 0.4, 0.8). Later, in (c) and (d), CoLF and CK-CoLF were evaluated over 200,000 rounds with $\alpha_{NS} = 0.1$ and $\alpha_S = 0.4$, and compared with Q-learning and CK at $\alpha = 0.1$ and $\alpha = 0.4$.
+Figure~\ref{fig:alpha} shows the graphs from the original paper and the results of the same configurations in our reproduction.
+
+For (a) and (b), both Q-learning and CK align with the results of the original paper for every learning rate.
+Increasing $\alpha$ from 0.1 to 0.8 reduces the number of rounds required to exceed an average payoff of 0.6 (from 60,000 to 16,000 for Q-learning and from 105,000 to 17,000 for CK), which means that the agents start to cooperate earlier. But it also causes the agents to converge too fast, and the final payoff falls from 0.91 to 0.74 for Q-learning and from 1.00 to 0.94 for CK.
+
+For CoLF with $\alpha_{NS} = 0.1$ and $\alpha_S = 0.4$, the final payoff in our reproduction was 0.90. This is noticeably lower than the result shown in the original paper, where CoLF with the same parameters converges to 0.97. This is the first noticeable mismatch between the paper and our reproduction. However, in Figure 2(b) ($\gamma = 0.95$) and Figure 3(b) ($k = 0.66$) of the original paper, CoLF ends at about 0.90, which is the same as our result.
+
+In configuration (d), CK-CoLF needed 42,000 rounds to exceed the average payoff of 0.6, while CK with $\alpha = 0.1$ needed 105,000 rounds. At the end, 93 of the 100 trials of CK-CoLF reached full cooperation, while for CK all 100 trials did. The final payoffs were 0.98 for CK-CoLF and 1.00 for CK. In the original paper, both of them end at approximately 1.00.
+
+\subsection{Number of agents and available actions}
+
+In the final configurations, it was observed how increasing the number of agents affects the learning process, with two ($M = 1$) and three ($M = 2$) available actions. Figure~\ref{fig:agents} shows the graphs from the original paper and the results of the same configurations in our reproduction.
+In (b), with three available actions, increasing the number of agents from two to five decreases the average payoff of plain Q-learning from 1 to 0.55. This aligns with the original study, where the reported decrease was from 1 to approximately 0.54.
+
+In our reproduction, CoLF obtained a lower payoff than Q-learning, which does not align with the original paper, where CoLF was equal to or higher than Q-learning for three or more agents. The difference in numbers between our reproduction and the paper results on CoLF is also noticeable. CoLF receives lower results in our reproduction than in the paper for almost every configuration. When CoLF has three actions and five agents (b), the converged payoff is 0.40, compared with approximately 0.74 in the original paper. With two actions and three agents (a), it is 0.65, compared with approximately 0.85.
+
+Later, in (c) and (d), it is shown how the learning time increases with the number of agents. Both in our reproduction and in the original paper, CK-CoLF was the fastest. The only exception in our reproduction was three agents with three actions, where CoLF was slightly faster (10,978 against 13,033 rounds). As we discussed in Section 3, the original study does not specify how policy stability was determined, so we measured it by the last round at which any agent changed its best action. Because of this, the exact numbers can differ from the paper. In our reproduction, the learning times were lower than in the original paper. For example, Q-learning with two actions and five agents needed 35,826 rounds, compared with approximately 72,000 in the paper. However, as in the paper, Q-learning was the slowest for four and five agents, and the learning time grew very fast with the number of agents. With three actions, it went from 3,896 rounds for two agents to 462,350 rounds for five agents.
 
 \begin{figure*}[t]
   \centering
@@ -71,6 +82,34 @@ problem becomes easier as $k$ decreases. In addition, in the original figure the
   \includegraphics[width=0.24\textwidth]{figures/fig3b.pdf}\hfill
   \includegraphics[width=0.24\textwidth]{figures/fig3c.pdf}\hfill
   \includegraphics[width=0.24\textwidth]{figures/fig3d.pdf}
-  \caption{Average payoff for different values of the selfishness constant $k$ ($N=M=3$, $\gamma=0.95$). Top row: Figure 3 of the original paper~\cite{munoz2006learning}. Bottom row: our reproduction. From left to right: Q-learning, CoLF, CK and CK-CoLF.}
+  \caption{Average payoff for different values of the selfishness constant $k$. Top row: Figure 3 of the original paper~\cite{munoz2006learning}. Bottom row: our reproduction. From left to right: Q-learning, CoLF, CK and CK-CoLF.}
   \label{fig:k}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig4a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig4b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig4c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig4d.pdf}\\[2mm]
+  \includegraphics[width=0.24\textwidth]{figures/fig4a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig4b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig4c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig4d.pdf}
+  \caption{Average payoff for different learning rates. Top row: results of the original paper~\cite{munoz2006learning}. Bottom row: our reproduction. From left to right: (a) Q-learning and (b) CK with $\alpha \in \{0.1, 0.2, 0.4, 0.8\}$, (c) CoLF compared with Q-learning and (d) CK-CoLF compared with CK.}
+  \label{fig:alpha}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig5a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig5b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig5c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/orig_fig5d.pdf}\\[2mm]
+  \includegraphics[width=0.24\textwidth]{figures/fig5a.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig5b.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig5c.pdf}\hfill
+  \includegraphics[width=0.24\textwidth]{figures/fig5d.pdf}
+  \caption{Performance and learning speed for $N = 2, \dots, 5$ agents ($k=2/3$). Top row: Figure 5 of the original paper~\cite{munoz2006learning}. Bottom row: our reproduction. From left to right: final average payoff with (a) $M=1$ and (b) $M=2$, and number of rounds until a constant joint policy is learned with (c) $M=1$ and (d) $M=2$.}
+  \label{fig:agents}
 \end{figure*}
